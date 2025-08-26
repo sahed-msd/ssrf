@@ -1,0 +1,115 @@
+<!-- lab_domxss_ssrf_styled.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Internal Admin Portal - Lab Simulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #notes {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            min-height: 100px;
+            background: #fdfdfd;
+            border-radius: 5px;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 10px;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            background: #5a67d8;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #434190;
+        }
+        .features {
+            margin-top: 30px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 8px;
+        }
+        .features li {
+            margin-bottom: 8px;
+        }
+        .log {
+            margin-top: 20px;
+            font-family: monospace;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Internal Admin Portal </h1>
+    <p>Enter a note below :</p>
+    <input type="text" id="noteInput" placeholder="Type your note here...">
+    <button onclick="addNote()">Add Note</button>
+
+    <div id="notes"></div>
+
+  
+    <div class="log" id="logDiv">
+        <strong>Lab Internal Logs:</strong><br>
+    </div>
+</div>
+
+<script>
+    // Vulnerable sink (DOM-XSS possible)
+    function addNote() {
+        let note = document.getElementById('noteInput').value;
+
+        // Partial sanitization (lab-only)
+        note = note.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        document.getElementById('notes').innerHTML += "<p>" + note + "</p>";
+    }
+
+    // Simulated internal fetch (lab-only, safe)
+    function internalFetch(url) {
+        let logDiv = document.getElementById('logDiv');
+        let newLog = document.createElement('div');
+        newLog.textContent = "[Lab Internal Fetch] Would fetch: " + url;
+        logDiv.appendChild(newLog);
+        console.log("[Lab Internal Fetch] Would fetch:", url);
+    }
+
+    // Simulated admin-only internal JS URLs
+    const adminEndpoints = [
+        "http://127.0.0.1:8080/admin_dashboard",
+        "http://127.0.0.1:8080/internal_api",
+        "http://127.0.0.1:8080/secret_config"
+    ];
+</script>
+</body>
+</html>
+
